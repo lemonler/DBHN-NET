@@ -1,0 +1,16 @@
+torch
+numpy
+toml
+soundfile
+librosa
+hdf5storage
+pesq
+pystoi
+joblib
+matplotlib
+einops
+thop
+spikingjelly
+mamba-ssm
+packaging
+torch-complex
