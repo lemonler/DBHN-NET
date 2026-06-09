@@ -1,0 +1,115 @@
+# Default config for main_annsnn.py extracted from the surrounding project.
+# Update the four data paths below before running real training.
+
+[path]
+data_type = "voicebank+dema"
+is_checkpoint = true
+is_resume_reload = false
+checkpoint_load_path = "CheckpointPath"
+checkpoint_load_filename = ""
+loss_save_path = "Loss"
+model_best_path = "BestModel"
+logging_path = "Logger"
+
+[path.train]
+mix_file_path = "data/train/mix"
+target_file_path = "data/train/clean"
+
+[path.val]
+mix_file_path = "data/dev/mix"
+target_file_path = "data/dev/clean"
+
+[gpu]
+gpu_ids = [3]
+
+[signal]
+sr = 16000
+is_chunk = true
+chunk_length = 8.0
+win_size = 0.02
+win_shift = 0.01
+fft_num = 320
+is_variance_norm = true
+is_compress = true
+
+[loss_function]
+path = "utils.loss"
+alpha = 0.5
+l_type = "l2"
+
+[loss_function.stagewise]
+classname = "ComMagEuclideanLoss"
+
+[optimizer]
+name = "adam"
+lr = 2e-4
+beta1 = 0.9
+beta2 = 0.999
+l2 = 1e-7
+gradient_norm = 5.0
+epochs = 60
+halve_lr = true
+early_stop = true
+halve_freq = 2
+early_stop_freq = 3
+print_freq = 200
+metric_options = ["NB-PESQ"]
+
+[reproducibility]
+seed = 1234
+
+[dataset]
+
+[dataset.train]
+json_path = "Json/train"
+batch_size = 3
+is_shuffle = true
+
+[dataset.val]
+json_path = "Json/dev"
+batch_size = 3
+is_shuffle = true
+
+[dataloader]
+
+[dataloader.train]
+num_workers = 6
+pin_memory = true
+drop_last = false
+shuffle = false
+
+[dataloader.val]
+num_workers = 6
+pin_memory = true
+drop_last = false
+shuffle = false
+
+[net]
+choice = "SPMase_net"
+path = "nets.SPMase_net_42"
+classname = "SPMase_net"
+
+[net.SPMase_net.args]
+channels = 64
+num_mamba = 4
+
+[save]
+save_opt = "Mase"
+
+[save.ablation_study.paths]
+loss_filename = "WSJ0-SI84_100h_compnet_causal_loss.mat"
+best_model_filename = "WSJ0-SI84_100h_compnet_causal_model.pth"
+checkpoint_filename = "WSJ0-SI84_100h_compnet_causal_model.pth.tar"
+logger_filename = "2022-08-23-WSJ0-SI84_100h_compnet_causal.txt"
+
+[save.formal_benchmark.paths]
+loss_filename = "WSJ0-SI84_300h_taylorenhancer_cLN_causal_loss.mat"
+best_model_filename = "WSJ0-SI84_300h_taylorenhancer_cLN_causal_model.pth"
+checkpoint_filename = "WSJ0-SI84_300h_taylorenhancer_cLN_causal_model.pth.tar"
+logger_filename = "2022-7-04-WSJ0-SI84_300h_taylorenhancer_cLN_causal.txt"
+
+[save.Mase.paths]
+loss_filename = "annsnn_loss.mat"
+best_model_filename = "annsnn_model.pth"
+checkpoint_filename = "annsnn_model.pth.tar"
+logger_filename = "annsnn.txt"
